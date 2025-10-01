@@ -1,0 +1,63 @@
+{
+  "name": "affiliate-deals",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  }
+}
+module.exports = {
+  images: {
+    domains: [],
+  },
+}
+[
+  {
+    "id": "1",
+    "title": "50% Off Nike Shoes",
+    "slug": "nike-shoes-50-off",
+    "image": "/images/nike.jpg",
+    "description": "Get 50% off selected Nike running shoes. Limited time only!",
+    "affiliateLink": "https://affiliate.link/nike"
+  },
+  {
+    "id": "2",
+    "title": "30% Off Bluehost Hosting",
+    "slug": "bluehost-hosting-deal",
+    "image": "/images/bluehost.jpg",
+    "description": "Start your website today with 30% off Bluehost!",
+    "affiliateLink": "https://affiliate.link/bluehost"
+  }
+]
+import deals from '../data/deals.json';
+import Link from 'next/link';
+import Image from 'next/image';
+
+export default function Home() {
+  return (
+    <div>
+      <h1>🔥 Latest Deals & Coupons</h1>
+      {deals.map((deal) => (
+        <div key={deal.id} style={{ border: '1px solid #ccc', margin: '20px', padding: '10px' }}>
+          <Image src={deal.image} alt={deal.title} width={300} height={200} />
+          <h2>{deal.title}</h2>
+          <p>{deal.description}</p>
+          <Link href={`/deals/${deal.slug}`}>
+            <button>View Deal</button>
+          </Link>
+        </div>
+      ))}
+    </div>
+  );
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
